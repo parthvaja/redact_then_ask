@@ -42,18 +42,7 @@ def _make_mock_nlp(entities: list[tuple[int, int, str]]):
     def mock_nlp(text: str):
         doc = MagicMock()
 
-        # Build mock entities
-        mock_ents = []
-        for start, end, label in entities:
-            ent = MagicMock()
-            ent.start_char = start
-            ent.end_char = end
-            ent.label_ = label
-            ent.text = text[start:end]
-            mock_ents.append(ent)
-        doc.ents = mock_ents
-
-        # Build mock tokens for sliding window
+        # Build mock tokens for sliding window and entity context
         words = text.split()
         tokens = []
         pos = 0
@@ -62,11 +51,37 @@ def _make_mock_nlp(entities: list[tuple[int, int, str]]):
             tok = MagicMock()
             tok.idx = idx
             tok.text = w
+            tok.is_punct = w in ".,;:!?"
+            tok.is_space = False
+            tok.pos_ = "NOUN"  # generic POS
             tok.__len__ = lambda self=tok: len(self.text)
             tokens.append(tok)
             pos = idx + len(w)
+
         doc.__len__ = lambda self=doc: len(tokens)
         doc.__iter__ = lambda self=doc: iter(tokens)
+        # Support doc[index] for context lookups in _estimate_confidence
+        doc.__getitem__ = lambda self, idx: tokens[idx] if 0 <= idx < len(tokens) else MagicMock()
+
+        # Build mock entities
+        mock_ents = []
+        for start, end, label in entities:
+            ent = MagicMock()
+            ent.start_char = start
+            ent.end_char = end
+            ent.label_ = label
+            ent.text = text[start:end]
+            # Find token indices that overlap with this entity
+            ent_tokens = [t for t in tokens if t.idx >= start and t.idx < end]
+            ent.__len__ = lambda self=ent, et=ent_tokens: len(et)
+            ent.__iter__ = lambda self=ent, et=ent_tokens: iter(et)
+            # start token index (for context lookup)
+            if ent_tokens:
+                ent.start = tokens.index(ent_tokens[0])
+            else:
+                ent.start = 0
+            mock_ents.append(ent)
+        doc.ents = mock_ents
 
         return doc
 

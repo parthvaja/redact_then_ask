@@ -1,0 +1,28 @@
+FATIMA ZAHRA BENALI
+1920 Charles Street, Apt 12A, Baltimore, MD 21218
+f.benali@securemail.org | (667) 555-0338
+LinkedIn: https://linkedin.com/in/fatimabenali
+
+SUMMARY
+Cybersecurity analyst with 4 years of experience in threat detection, incident response, and security operations. Holds CISSP and CEH certifications.
+
+WORK EXPERIENCE
+Security Analyst II, Sentinel Defense Corp., Fort Meade, MD
+March 2022 - Present
+- Investigated 400+ security incidents annually across DoD networks.
+- F. Benali developed automated threat-hunting playbooks using SOAR.
+
+Junior Security Analyst, Atlantic Cyber Solutions, Annapolis, MD
+June 2020 - February 2022
+- Monitored SIEM alerts and performed triage on 50+ daily events.
+- Fatima Benali authored the incident response runbook adopted by the SOC team.
+
+EDUCATION
+B.S. Cybersecurity, University of Maryland Global Campus, 2020
+
+CERTIFICATIONS
+CISSP, January 2023
+Certified Ethical Hacker (CEH), August 2021
+
+REFERENCES
+Major Thomas Reardon, Sentinel Defense Corp., supervised Benali's classified threat analysis work and can verify her clearance status.

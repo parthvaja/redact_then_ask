@@ -1,0 +1,17 @@
+EMERGENCY DEPARTMENT NOTE
+Patient: Benjamin Kwame Asante  DOB: 12/03/1990  Age: 33
+MRN: MRN-2214789  Phone: (410) 555-0668
+Address: 780 Oriole Parkway, Apt 4B, Baltimore, MD 21218
+Emergency Physician: Dr. Claire Suzanne Lemieux
+
+Date of Visit: 11/18/2024  Arrival Time: 02:47 AM
+
+Chief Complaint: Acute chest pain with shortness of breath.
+
+History of Present Illness: B. Asante is a 33-year-old male who presented to the Johns Hopkins Bayview emergency department via ambulance with sudden-onset substernal chest pain beginning at approximately 01:30 AM. The patient rates pain 8/10. Benjamin Asante denies prior cardiac history. His emergency contact, Nadia Asante, was notified. Dr. Lemieux consulted with the on-call cardiologist, Dr. Marcus Whitfield, at University of Maryland Medical Center.
+
+Examination: Heart rate 112 bpm, BP 148/92, SpO2 96% on room air. Chest auscultation reveals no murmurs. ECG shows ST-segment elevation in leads V1-V4.
+
+Assessment: ST-elevation myocardial infarction (STEMI), anterior wall.
+
+Disposition: Emergent transfer to cardiac catheterization lab. Mr. Asante was given aspirin 325mg, heparin bolus, and ticagrelor 180mg loading dose. Claire Lemieux discussed the case with the interventional team at Harbor Hospital.

@@ -1,0 +1,19 @@
+LICENSING AGREEMENT
+License No.: CASE-2024-22438
+Effective Date: December 1, 2024
+
+This Licensing Agreement is made between Obsidian Cloud Systems, Inc., with principal offices at 3300 North Fairfax Drive, Arlington, VA 22201 ("Licensor"), and Waverly Municipal Water Authority, located at 1600 Town Center Boulevard, Waverly, VA 23890 ("Licensee").
+
+Obsidian Cloud, also referred to as OCS, grants the Licensee a non-exclusive license to use the HydroWatch monitoring platform. The agreement was negotiated by Gerald K. Matsumoto, VP of Sales at Obsidian Cloud Systems, and Dawn Ramirez-Collins, Director of Operations at Waverly Municipal Water Authority.
+
+1. TERM. This license is effective from December 1, 2024 through November 30, 2027.
+
+2. FEES. Licensee shall pay Licensor an annual fee of $84,000, payable quarterly at $21,000.
+
+3. CONTACTS. Licensor: g.matsumoto@obsidiancloud.com. Licensee: d.ramirezcollins@waverlywater.gov. Technical support: support@obsidiancloud.com.
+
+4. LIMITATION OF LIABILITY. Licensor's total liability shall not exceed the annual license fee paid by Licensee.
+
+Signed:
+Licensor: G. Matsumoto, Obsidian Cloud Systems, Inc.
+Licensee: Dawn Ramirez-Collins, Waverly Municipal Water Authority

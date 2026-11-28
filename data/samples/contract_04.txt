@@ -1,0 +1,19 @@
+INDEPENDENT CONTRACTOR AGREEMENT
+Agreement ID: CASE-2024-17842
+Effective Date: November 1, 2024
+
+This Independent Contractor Agreement is made between Ridgeline Software Dynamics, LLC, located at 7700 Old Georgetown Road, Suite 300, Bethesda, MD 20814 ("Company"), and Priya Deshpande, an independent contractor residing at 1456 Foxhall Crescent, Potomac, MD 20854 ("Contractor").
+
+Company, also referred to as Ridgeline Software or RSD herein, engages the Contractor to develop a machine learning inference engine for the Company's SaaS platform. P. Deshpande shall deliver all code and documentation in accordance with the technical specifications.
+
+1. TERM. This Agreement is effective from November 1, 2024 through April 30, 2025.
+
+2. COMPENSATION. Company shall pay Contractor $125 per hour, not to exceed $60,000 total. Invoices submitted to accounts@ridgelinesoftware.com.
+
+3. CONTACT. Contractor may be reached at priya.deshpande@techmail.dev. Company project lead is Marcus T. Blaine, CTO of Ridgeline Software Dynamics.
+
+4. INTELLECTUAL PROPERTY. All work product belongs to Ridgeline Software Dynamics, LLC upon delivery.
+
+Signed:
+Company: Marcus T. Blaine, CTO, Ridgeline Software Dynamics, LLC
+Contractor: Priya Deshpande

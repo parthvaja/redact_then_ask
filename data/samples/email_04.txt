@@ -1,0 +1,19 @@
+From: Ingrid Solveig Haugen <ingrid.haugen@nordicanalytics.com>
+To: Desmond Kweku Appiah <d.appiah@federaltechsolutions.gov>
+Date: November 15, 2024
+Subject: Quarterly Security Audit Results
+
+Dear Desmond,
+
+I am writing to share the results of the Q3 security audit conducted by Nordic Analytics for Federal Tech Solutions. As you know, our team has been engaged since March to provide continuous security monitoring.
+
+Ms. Haugen presented the preliminary findings to your CISO, Ronald Park, last Friday at the Federal Tech Solutions campus in Springfield, Virginia. R. Park has approved the remediation timeline we proposed.
+
+Ingrid Haugen recommends scheduling a follow-up technical review with your infrastructure team. My colleague, Dr. Sven Lindqvist at Nordic Analytics, will lead the network penetration assessment. Lindqvist can be reached at s.lindqvist@nordicanalytics.com.
+
+Appiah, please confirm availability for the week of December 2, 2024. You can call me at (703) 555-0412 or reply to this thread.
+
+Warm regards,
+Ingrid S. Haugen
+Principal Security Consultant, Nordic Analytics
+8100 Boone Boulevard, Suite 420, Vienna, VA 22182

@@ -52,6 +52,58 @@ def reset_nlp_cache() -> None:
     _nlp_cache = None
 
 
+def _estimate_confidence(ent, label: str, spacy_doc: SpacyDoc) -> float:
+    """Estimate entity-level confidence from spaCy context signals.
+
+    spaCy NER doesn't expose per-entity confidence directly, so we
+    derive a score from multiple heuristics:
+    - Base score per entity type (PERSON/ORG tend to be more reliable)
+    - Length bonus: multi-token entities are more likely correct
+    - Capitalisation signal: properly capitalised entities score higher
+    - Context signal: entities near determiners/prepositions score higher
+    """
+    # Base scores by label — PERSON/ORG are typically higher-quality from NER
+    base_scores = {
+        "PERSON": 0.88,
+        "ORG": 0.82,
+        "LOCATION": 0.80,
+        "ADDRESS": 0.78,
+        "DATE": 0.75,
+    }
+    score = base_scores.get(label, 0.80)
+
+    # Length bonus: multi-token entities are more reliable
+    n_tokens = len(ent)
+    if n_tokens >= 3:
+        score += 0.05
+    elif n_tokens >= 2:
+        score += 0.03
+
+    # Capitalisation: if most tokens are title-case or upper, boost
+    tokens = [t for t in ent if not t.is_punct and not t.is_space]
+    if tokens:
+        cap_ratio = sum(1 for t in tokens if t.text[0].isupper()) / len(tokens)
+        if cap_ratio >= 0.8:
+            score += 0.03
+
+    # Context: entity preceded by a determiner, preposition, or title
+    # (e.g. "Mr.", "Dr.", "the", "of", "at") — signals genuine entity
+    if ent.start > 0:
+        prev_token = spacy_doc[ent.start - 1]
+        if prev_token.pos_ in ("DET", "ADP") or prev_token.text.rstrip(".").lower() in (
+            "mr",
+            "mrs",
+            "ms",
+            "dr",
+            "prof",
+            "judge",
+            "hon",
+        ):
+            score += 0.02
+
+    return min(score, 0.98)  # Cap below 1.0 (reserve for validated spans)
+
+
 def _entities_from_doc(spacy_doc: SpacyDoc, offset: int = 0) -> list[Span]:
     """Extract taxonomy-mapped spans from a spaCy Doc object."""
     cfg = get_config()
@@ -72,9 +124,8 @@ def _entities_from_doc(spacy_doc: SpacyDoc, offset: int = 0) -> list[Span]:
         end = ent.end_char + offset
         text = ent.text
 
-        # spaCy doesn't provide entity-level confidence directly;
-        # use a default score that can be overridden by title_cue boosts.
-        score = 0.85
+        # Derive confidence from entity context rather than a flat default
+        score = _estimate_confidence(ent, label, spacy_doc)
 
         if score < min_score:
             continue

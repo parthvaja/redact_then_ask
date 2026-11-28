@@ -1,0 +1,17 @@
+PROGRESS NOTE
+Patient: Anita Lucia Fernandez-Reyes  DOB: 02/09/1983  Age: 43
+MRN: MRN-8847120  Phone: (240) 555-0527
+Address: 3302 Willowbrook Court, Germantown, MD 20874
+Attending Physician: Dr. Tomas Birke Andersen
+
+Date of Visit: 10/28/2024
+
+Chief Complaint: Follow-up for gestational diabetes management.
+
+Subjective: Mrs. Fernandez-Reyes presents for her 32-week prenatal visit. Anita reports good dietary compliance since her diagnosis at Shady Grove Adventist Hospital. She has been monitoring fasting glucose levels at home. Her husband, Carlos Fernandez, confirms that the family has adjusted meal plans accordingly. The patient was previously seen by Dr. Andersen at Montgomery Women's Health Associates for routine prenatal care. A. Fernandez-Reyes denies any episodes of hypoglycemia.
+
+Objective: Blood pressure 118/74 mmHg, weight 162 lbs, fundal height 32 cm. Fasting glucose log reviewed: average 92 mg/dL, range 78-108.
+
+Assessment: Gestational diabetes, well controlled on diet.
+
+Plan: Continue current diet and glucose monitoring. Return in two weeks. If fasting levels exceed 105 on three or more occasions, initiate insulin therapy. Refer to Bethesda Perinatal Specialists for a growth ultrasound at 36 weeks.

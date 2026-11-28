@@ -103,7 +103,7 @@ rag:
   overlap: 150
   embed_model: sentence-transformers/all-MiniLM-L6-v2
   top_k: 4
-  bm25_hybrid: false         # enable BM25 re-ranking (SHOULD)
+  bm25_hybrid: true           # BM25 + embedding reciprocal rank fusion
   llm:
     host: http://localhost:11434
     model: qwen2.5:7b-instruct

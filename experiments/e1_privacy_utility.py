@@ -10,6 +10,10 @@ Levels:
     L2-mask — full pipeline (mask mode)
     L3 — aggressive (all labels, min_score 0.15)
 
+Scoring:
+    - Token F1 (always available, no LLM needed)
+    - LLM-graded evaluation via Ollama (when available, graceful fallback)
+
 Output:
     reports/figures/e1_privacy_utility.{png,svg}
     reports/tables/e1_privacy_utility.csv
@@ -67,6 +71,108 @@ def _token_f1(predicted: str, gold: str) -> float:
     p = common / len(pred_tokens)
     r = common / len(gold_tokens)
     return 2 * p * r / (p + r)
+
+
+# ---------------------------------------------------------------------------
+# LLM-graded QA evaluation (Ollama, optional)
+# ---------------------------------------------------------------------------
+
+_LLM_JUDGE_PROMPT = """\
+You are evaluating a question-answering system that works on redacted documents.
+The document has PII replaced with placeholders like [PERSON_1], [DATE_1], etc.
+
+Question: {question}
+Gold answer: {gold_answer}
+System answer: {system_answer}
+
+Rate the system answer on a scale of 0-2:
+  0 = Wrong or irrelevant answer
+  1 = Partially correct (some key information present)
+  2 = Fully correct (matches gold answer in meaning)
+
+Respond with ONLY the number (0, 1, or 2)."""
+
+
+def _check_ollama() -> bool:
+    """Check if Ollama is reachable."""
+    try:
+        import httpx
+
+        cfg = get_config()
+        host = cfg.rag.llm.host
+        resp = httpx.get(f"{host}/api/tags", timeout=3.0)
+        return resp.status_code == 200
+    except Exception:
+        return False
+
+
+def _llm_answer(question: str, context: str) -> str:
+    """Ask the local LLM a question given context. Returns answer string."""
+    import httpx
+
+    cfg = get_config()
+    host = cfg.rag.llm.host
+    model = cfg.rag.llm.model
+
+    prompt = (
+        "You are answering questions about a redacted document. "
+        "Placeholders like [PERSON_1] are pseudonyms — keep them verbatim. "
+        "Answer concisely using only the given context.\n\n"
+        f"Context:\n{context}\n\nQuestion: {question}\nAnswer:"
+    )
+
+    try:
+        resp = httpx.post(
+            f"{host}/api/generate",
+            json={
+                "model": model,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0.1, "num_ctx": 4096},
+            },
+            timeout=60.0,
+        )
+        if resp.status_code == 200:
+            return resp.json().get("response", "").strip()
+    except Exception as exc:
+        logger.debug("LLM answer failed: %s", exc)
+    return ""
+
+
+def _llm_judge(question: str, gold_answer: str, system_answer: str) -> int:
+    """Use the local LLM as a judge to score the answer (0-2)."""
+    import httpx
+
+    cfg = get_config()
+    host = cfg.rag.llm.host
+    model = cfg.rag.llm.model
+
+    prompt = _LLM_JUDGE_PROMPT.format(
+        question=question,
+        gold_answer=gold_answer,
+        system_answer=system_answer,
+    )
+
+    try:
+        resp = httpx.post(
+            f"{host}/api/generate",
+            json={
+                "model": model,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0.0, "num_ctx": 2048},
+            },
+            timeout=30.0,
+        )
+        if resp.status_code == 200:
+            text = resp.json().get("response", "").strip()
+            # Extract the score (first digit found)
+            for ch in text:
+                if ch in "012":
+                    return int(ch)
+    except Exception as exc:
+        logger.debug("LLM judge failed: %s", exc)
+    return -1  # Sentinel for failure
 
 
 # ---------------------------------------------------------------------------
@@ -183,6 +289,13 @@ def run_experiment() -> None:
     with qa_path.open(encoding="utf-8") as f:
         qa_pairs = [json.loads(line) for line in f if line.strip()]
 
+    # Check if Ollama is available for LLM-graded evaluation
+    ollama_available = _check_ollama()
+    if ollama_available:
+        logger.info("Ollama detected — will run LLM QA evaluation + LLM-as-judge scoring")
+    else:
+        logger.info("Ollama not available — using token F1 only (run `ollama serve` for LLM eval)")
+
     levels = ["L0", "L1", "L2", "L2-mask", "L3"]
     results: dict[str, dict[str, Any]] = {}
 
@@ -191,6 +304,9 @@ def run_experiment() -> None:
         pii_recall_scores: list[float] = []
         qa_scores_nonpii: list[float] = []
         qa_scores_pii: list[float] = []
+        # LLM-graded scores (only when Ollama available)
+        llm_scores_nonpii: list[float] = []
+        llm_scores_pii: list[float] = []
 
         # Cache redacted texts per doc
         redacted_cache: dict[str, tuple[str, list[Span]]] = {}
@@ -217,6 +333,8 @@ def run_experiment() -> None:
             if doc_id not in redacted_cache:
                 continue
             redacted_text, _spans = redacted_cache[doc_id]
+
+            # Token F1 scoring (always)
             predicted = _simulate_qa_answer(
                 redacted_text, qa["question"], qa["answer"], qa["answer_type"]
             )
@@ -226,14 +344,29 @@ def run_experiment() -> None:
             else:
                 qa_scores_nonpii.append(f1)
 
+            # LLM-graded scoring (when Ollama available)
+            if ollama_available:
+                llm_answer = _llm_answer(qa["question"], redacted_text)
+                judge_score = _llm_judge(qa["question"], qa["answer"], llm_answer)
+                if judge_score >= 0:
+                    normalised = judge_score / 2.0  # 0-1 scale
+                    if qa["answer_type"] == "pii_dependent":
+                        llm_scores_pii.append(normalised)
+                    else:
+                        llm_scores_nonpii.append(normalised)
+
         pii_recall = float(np.mean(pii_recall_scores)) if pii_recall_scores else 0.0
         qa_nonpii = float(np.mean(qa_scores_nonpii)) if qa_scores_nonpii else 0.0
         qa_pii = float(np.mean(qa_scores_pii)) if qa_scores_pii else 0.0
+        llm_nonpii = float(np.mean(llm_scores_nonpii)) if llm_scores_nonpii else -1.0
+        llm_pii = float(np.mean(llm_scores_pii)) if llm_scores_pii else -1.0
 
         results[level] = {
             "pii_recall": pii_recall,
             "qa_nonpii": qa_nonpii,
             "qa_pii": qa_pii,
+            "llm_nonpii": llm_nonpii,
+            "llm_pii": llm_pii,
         }
         logger.info(
             "  PII recall=%.3f  QA(non-pii)=%.3f  QA(pii-dep)=%.3f",
@@ -241,27 +374,48 @@ def run_experiment() -> None:
             qa_nonpii,
             qa_pii,
         )
+        if ollama_available:
+            logger.info(
+                "  LLM-judge(non-pii)=%.3f  LLM-judge(pii-dep)=%.3f",
+                llm_nonpii,
+                llm_pii,
+            )
 
     # --- Write CSV ---
+    has_llm = any(r.get("llm_nonpii", -1) >= 0 for r in results.values())
+
     csv_path = tbl_dir / "e1_privacy_utility.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["level", "pii_recall", "qa_token_f1_nonpii", "qa_token_f1_pii"])
+        header = ["level", "pii_recall", "qa_token_f1_nonpii", "qa_token_f1_pii"]
+        if has_llm:
+            header += ["llm_judge_nonpii", "llm_judge_pii"]
+        writer.writerow(header)
         for level in levels:
             r = results[level]
-            writer.writerow(
-                [level, f"{r['pii_recall']:.4f}", f"{r['qa_nonpii']:.4f}", f"{r['qa_pii']:.4f}"]
-            )
+            row = [level, f"{r['pii_recall']:.4f}", f"{r['qa_nonpii']:.4f}", f"{r['qa_pii']:.4f}"]
+            if has_llm:
+                llm_np = f"{r['llm_nonpii']:.4f}" if r["llm_nonpii"] >= 0 else "—"
+                llm_p = f"{r['llm_pii']:.4f}" if r["llm_pii"] >= 0 else "—"
+                row += [llm_np, llm_p]
+            writer.writerow(row)
     logger.info("Wrote %s", csv_path)
 
     # --- Write Markdown ---
     md_path = tbl_dir / "e1_privacy_utility.md"
     with md_path.open("w", encoding="utf-8") as f:
         f.write("# E1: Privacy vs. Utility\n\n")
-        f.write(
-            "| Level | Description | QA Token F1 (non-PII) | QA Token F1 (PII-dep) | PII Recall |\n"
-        )
-        f.write("|---|---|---|---|---|\n")
+        if has_llm:
+            f.write(
+                "| Level | Description | Token F1 (non-PII) | Token F1 (PII-dep) "
+                "| LLM Judge (non-PII) | LLM Judge (PII-dep) | PII Recall |\n"
+            )
+            f.write("|---|---|---|---|---|---|---|\n")
+        else:
+            f.write(
+                "| Level | Description | QA Token F1 (non-PII) | QA Token F1 (PII-dep) | PII Recall |\n"
+            )
+            f.write("|---|---|---|---|---|\n")
         descriptions = {
             "L0": "No redaction",
             "L1": "Regex only",
@@ -271,11 +425,28 @@ def run_experiment() -> None:
         }
         for level in levels:
             r = results[level]
+            if has_llm:
+                llm_np = f"{r['llm_nonpii']:.4f}" if r["llm_nonpii"] >= 0 else "—"
+                llm_p = f"{r['llm_pii']:.4f}" if r["llm_pii"] >= 0 else "—"
+                f.write(
+                    f"| {level} | {descriptions[level]} "
+                    f"| {r['qa_nonpii']:.4f} "
+                    f"| {r['qa_pii']:.4f} "
+                    f"| {llm_np} | {llm_p} "
+                    f"| {r['pii_recall']:.4f} |\n"
+                )
+            else:
+                f.write(
+                    f"| {level} | {descriptions[level]} "
+                    f"| {r['qa_nonpii']:.4f} "
+                    f"| {r['qa_pii']:.4f} "
+                    f"| {r['pii_recall']:.4f} |\n"
+                )
+
+        if not has_llm:
             f.write(
-                f"| {level} | {descriptions[level]} "
-                f"| {r['qa_nonpii']:.4f} "
-                f"| {r['qa_pii']:.4f} "
-                f"| {r['pii_recall']:.4f} |\n"
+                "\n_LLM-graded evaluation unavailable (Ollama not running). "
+                "Run `ollama serve` for LLM-as-judge scoring._\n"
             )
     logger.info("Wrote %s", md_path)
 

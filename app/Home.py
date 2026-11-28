@@ -16,6 +16,7 @@ from __future__ import annotations
 import html
 import logging
 import tempfile
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -267,7 +268,7 @@ def _render_legend(labels: set[str]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Helper: render pipeline stepper
+# Helper: render pipeline stepper (post-hoc, for stored results)
 # ---------------------------------------------------------------------------
 
 
@@ -282,6 +283,230 @@ def _render_stepper(timings: dict[str, float]) -> None:
                     f'&check; &nbsp;**{label}** <span class="timing-badge">{t:.3f}s</span>',
                     unsafe_allow_html=True,
                 )
+
+
+# ---------------------------------------------------------------------------
+# Live pipeline timeline
+# ---------------------------------------------------------------------------
+
+# Stage metadata used by the timeline renderer.  Order matches _STAGE_LABELS.
+_STAGE_KEYS: list[str] = list(_STAGE_LABELS.keys())
+
+
+def _build_timeline_html(
+    stage_states: dict[str, str],
+    stage_timings: dict[str, float],
+    stage_details: dict[str, str],
+    stage_errors: dict[str, str],
+) -> str:
+    """Build the full HTML string for the pipeline timeline.
+
+    ``stage_states`` maps each stage key to one of:
+    ``"pending"``, ``"running"``, ``"complete"``, ``"error"``.
+    """
+    rows: list[str] = []
+    for key in _STAGE_KEYS:
+        state = stage_states.get(key, "pending")
+        label = _STAGE_LABELS[key]
+
+        # Icon content
+        if state == "complete":
+            icon_inner = "&#10003;"  # checkmark
+        elif state == "error":
+            icon_inner = "&#10007;"  # X
+        elif state == "running":
+            icon_inner = ""  # CSS pseudo-element spinner
+        else:
+            icon_inner = "&#9679;"  # bullet
+
+        # Timing badge
+        timing_html = ""
+        if key in stage_timings:
+            timing_html = f'<span class="stage-timing">{stage_timings[key]:.3f}s</span>'
+
+        # Detail line (result preview or error)
+        detail_html = ""
+        if state == "error" and key in stage_errors:
+            detail_html = (
+                f'<div class="stage-detail">'
+                f'<span class="detail-error">{html.escape(stage_errors[key])}</span>'
+                f"</div>"
+            )
+        elif key in stage_details:
+            detail_html = (
+                f'<div class="stage-detail">'
+                f'<span class="detail-value">{html.escape(stage_details[key])}</span>'
+                f"</div>"
+            )
+
+        rows.append(
+            f'<div class="stage-item stage-{state}">'
+            f'  <div class="stage-icon">{icon_inner}</div>'
+            f'  <div class="stage-content">'
+            f'    <span class="stage-label">{html.escape(label)}</span>'
+            f"    {timing_html}"
+            f"    {detail_html}"
+            f"  </div>"
+            f"</div>"
+        )
+
+    # Total time
+    total = sum(stage_timings.values())
+    total_html = ""
+    if any(s == "complete" for s in stage_states.values()):
+        total_html = (
+            f'<div class="pipeline-total">Total <span class="total-value">{total:.2f}s</span></div>'
+        )
+
+    return (
+        f'<div class="timeline-card">'
+        f'<div class="timeline-header">Pipeline Progress</div>'
+        f'<div class="pipeline-timeline">'
+        f"{''.join(rows)}"
+        f"</div>"
+        f"{total_html}"
+        f"</div>"
+    )
+
+
+def _run_pipeline_with_timeline(
+    source: Path | str,
+    mode: str,
+) -> None:
+    """Run each pipeline stage individually, updating a live timeline.
+
+    Uses ``st.empty()`` to re-render the timeline HTML after every stage
+    transition (pending -> running -> complete/error).
+    """
+    from rta.config import get_config
+    from rta.pipeline import Pipeline, PipelineResult
+
+    cfg = get_config()
+    pipeline = Pipeline(cfg)
+    result = PipelineResult()
+
+    # Mutable state dicts — updated in-place, then the HTML is rebuilt.
+    stage_states: dict[str, str] = {k: "pending" for k in _STAGE_KEYS}
+    stage_timings: dict[str, float] = {}
+    stage_details: dict[str, str] = {}
+    stage_errors: dict[str, str] = {}
+
+    # Reserve a single slot for the timeline so it updates in-place.
+    timeline_slot = st.empty()
+
+    def _refresh() -> None:
+        timeline_slot.markdown(
+            _build_timeline_html(stage_states, stage_timings, stage_details, stage_errors),
+            unsafe_allow_html=True,
+        )
+
+    def _run_stage(key: str, fn, *args, **kwargs):
+        """Run one stage with timing, state transitions, and error handling."""
+        stage_states[key] = "running"
+        _refresh()
+
+        t0 = time.perf_counter()
+        try:
+            ret = fn(*args, **kwargs)
+            elapsed = time.perf_counter() - t0
+            stage_timings[key] = elapsed
+            result.timings[key] = elapsed
+            stage_states[key] = "complete"
+            return ret
+        except Exception as exc:
+            elapsed = time.perf_counter() - t0
+            stage_timings[key] = elapsed
+            result.timings[key] = elapsed
+            stage_states[key] = "error"
+            stage_errors[key] = str(exc)[:120]
+            _refresh()
+            raise
+
+    # --- Stage 1: Ingest ---------------------------------------------------
+    result.document = _run_stage("ingest", pipeline._run_ingest, source)
+    stage_details["ingest"] = f"{len(result.document.text):,} characters"
+    _refresh()
+
+    # --- Stage 2: Language ID -----------------------------------------------
+    result.language, result.lang_conf = _run_stage(
+        "langid",
+        pipeline._run_langid,
+        result.document,
+    )
+    lang_display = result.language or "unknown"
+    conf_display = f"{result.lang_conf:.0%}" if result.lang_conf is not None else "?"
+    stage_details["langid"] = f"{lang_display}  ({conf_display})"
+    _refresh()
+
+    # --- Stage 3: Classification -------------------------------------------
+    result.doc_type, result.type_probs = _run_stage(
+        "classify",
+        pipeline._run_classify,
+        result.document,
+    )
+    dtype_display = result.doc_type or "unknown"
+    if result.type_probs:
+        top_prob = max(result.type_probs.values())
+        stage_details["classify"] = f"{dtype_display}  ({top_prob:.0%})"
+    else:
+        stage_details["classify"] = dtype_display
+    _refresh()
+
+    # --- Stage 4: Regex detection ------------------------------------------
+    result.spans_regex = _run_stage(
+        "detect_regex",
+        pipeline._run_detect_regex,
+        result.document,
+        result.doc_type,
+        result.type_probs,
+    )
+    stage_details["detect_regex"] = f"{len(result.spans_regex)} spans"
+    _refresh()
+
+    # --- Stage 5: NER detection --------------------------------------------
+    result.spans_ner = _run_stage(
+        "detect_ner",
+        pipeline._run_detect_ner,
+        result.document,
+        result.doc_type,
+        result.type_probs,
+    )
+    stage_details["detect_ner"] = f"{len(result.spans_ner)} spans"
+    _refresh()
+
+    # --- Stage 6: Span resolution ------------------------------------------
+    result.spans_merged = _run_stage(
+        "resolve",
+        pipeline._run_resolve,
+        result.spans_regex + result.spans_ner,
+        result.document.text,
+    )
+    n_before = len(result.spans_regex) + len(result.spans_ner)
+    stage_details["resolve"] = f"{n_before} -> {len(result.spans_merged)} spans"
+    _refresh()
+
+    # --- Stage 7: Redaction ------------------------------------------------
+    result.redaction = _run_stage(
+        "redact",
+        pipeline._run_redact,
+        result.document,
+        result.spans_merged,
+    )
+    if result.redaction is not None:
+        redacted_char_count = len(result.redaction.text)
+        stage_details["redact"] = f"{redacted_char_count:,} characters"
+    _refresh()
+
+    # --- Apply selected redaction mode if it differs from default -----------
+    if mode != cfg.redact.mode:
+        from rta.redact import apply as redact_apply
+
+        result.redaction = redact_apply(result.document, result.spans_merged, mode=mode)
+
+    # --- Persist results in session state -----------------------------------
+    st.session_state["pipeline_result"] = result
+    st.session_state["redaction_mode"] = mode
+    st.session_state["redaction_result"] = result.redaction
 
 
 # ---------------------------------------------------------------------------
@@ -413,29 +638,9 @@ run_button = st.button(
 
 if run_button and (input_path is not None or input_text is not None):
     try:
-        from rta.config import get_config
-        from rta.pipeline import Pipeline
-
-        with st.spinner("Running the detection pipeline..."):
-            cfg = get_config()
-            pipeline = Pipeline(cfg)
-            source = input_path if input_path is not None else input_text
-            result = pipeline.run(source)  # type: ignore[arg-type]
-
-        # Store in session state
-        st.session_state["pipeline_result"] = result
-        st.session_state["redaction_mode"] = mode
-
-        # Apply redaction with the selected mode (may differ from config default)
-        if mode != cfg.redact.mode:
-            from rta.redact import apply as redact_apply
-
-            redaction = redact_apply(result.document, result.spans_merged, mode=mode)
-            result.redaction = redaction
-
-        st.session_state["redaction_result"] = result.redaction
+        source = input_path if input_path is not None else input_text
+        _run_pipeline_with_timeline(source, mode)  # type: ignore[arg-type]
         st.toast("Pipeline complete!", icon="\u2705")
-
     except Exception as exc:
         logger.exception("Pipeline failed")
         st.error(f"Pipeline error: {exc}")

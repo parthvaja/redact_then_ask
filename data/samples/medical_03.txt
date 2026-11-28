@@ -1,0 +1,18 @@
+CONSULTATION REPORT
+Patient: Reginald Tyrone Washington  DOB: 07/22/1971  Age: 55
+MRN: MRN-5509231  Phone: (443) 555-0391
+Address: 1105 Ashford Glen, Catonsville, MD 21228
+Referring Physician: Dr. Lena M. Kowalski
+Consulting Physician: Dr. Farhan J. Qureshi
+
+Date of Consultation: 11/05/2024
+
+Reason for Consultation: Evaluation of persistent lower back pain refractory to conservative management.
+
+History of Present Illness: Mr. Washington is a 55-year-old male referred by Dr. Kowalski for evaluation of chronic lumbar radiculopathy. The patient reports progressive pain over the past eight months radiating to his left lower extremity. Reginald Washington states he has tried physical therapy at Chesapeake Rehabilitation Associates without relief. His primary care provider at MedStar Harbor Hospital recommended this consultation. Dr. Qureshi reviewed prior imaging from Greater Baltimore Medical Center showing L4-L5 disc herniation.
+
+Physical Examination: Positive straight leg raise on the left at 40 degrees. Decreased sensation in the L5 dermatome. Motor strength 4/5 left dorsiflexion.
+
+Assessment: Lumbar disc herniation at L4-L5 with left L5 radiculopathy.
+
+Plan: Recommend lumbar epidural steroid injection. If symptoms persist, consider MRI-guided microdiscectomy. R. Washington to follow up with Dr. Kowalski in four weeks.

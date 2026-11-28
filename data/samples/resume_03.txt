@@ -1,0 +1,25 @@
+KWAME NANA ACHEAMPONG
+2914 Liberty Heights Avenue, Baltimore, MD 21215
+kwame.acheampong@devmail.io | (667) 555-0214
+GitHub: https://github.com/kwameacheampong
+
+PROFESSIONAL SUMMARY
+DevOps engineer with 6 years of experience in cloud infrastructure and CI/CD automation. Expertise in Kubernetes, Terraform, and AWS.
+
+EXPERIENCE
+Lead DevOps Engineer, Ironclad Security Solutions, Hanover, MD
+April 2021 - Present
+- Designed zero-trust network architecture serving 300+ microservices.
+- Reduced infrastructure costs by 40% through container optimization.
+- K. Acheampong manages a team of four infrastructure engineers.
+
+DevOps Engineer, Brightwave Communications, Columbia, MD
+July 2018 - March 2021
+- Implemented GitOps workflows using ArgoCD and Flux.
+- Automated disaster recovery achieving 99.99% uptime SLA.
+
+EDUCATION
+B.S. Information Systems, University of Maryland, Baltimore County, 2018
+
+REFERENCES
+Available upon request. Professional references include supervisors at Ironclad Security and Brightwave Communications who can speak to Kwame Acheampong's technical leadership and reliability.

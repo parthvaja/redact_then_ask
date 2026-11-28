@@ -18,6 +18,46 @@
 {"qa_id": "med_02_q08", "doc_id": "medical_02", "question": "Where does the patient live?", "answer": "[ADDRESS_1]", "answer_type": "pii_dependent", "notes": "Address is PII"}
 {"qa_id": "med_02_q09", "doc_id": "medical_02", "question": "Were there any complications during the procedure?", "answer": "No complications. The patient tolerated the procedure well.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "med_02_q10", "doc_id": "medical_02", "question": "What is the patient's medical record number?", "answer": "[MRN_1]", "answer_type": "pii_dependent", "notes": "MRN is PII"}
+{"qa_id": "med_03_q01", "doc_id": "medical_03", "question": "What is the reason for the consultation?", "answer": "Evaluation of persistent lower back pain refractory to conservative management.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_03_q02", "doc_id": "medical_03", "question": "What is the patient's full name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Patient name is PII"}
+{"qa_id": "med_03_q03", "doc_id": "medical_03", "question": "What imaging findings were noted?", "answer": "L4-L5 disc herniation.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_03_q04", "doc_id": "medical_03", "question": "Who is the referring physician?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Doctor name is PII"}
+{"qa_id": "med_03_q05", "doc_id": "medical_03", "question": "What was found on the straight leg raise test?", "answer": "Positive straight leg raise on the left at 40 degrees.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_03_q06", "doc_id": "medical_03", "question": "Where did the patient previously receive physical therapy?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "med_03_q07", "doc_id": "medical_03", "question": "What treatment is recommended first?", "answer": "Lumbar epidural steroid injection.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_03_q08", "doc_id": "medical_03", "question": "What is the patient's address?", "answer": "[ADDRESS_1]", "answer_type": "pii_dependent", "notes": "Address is PII"}
+{"qa_id": "med_03_q09", "doc_id": "medical_03", "question": "What is the assessment diagnosis?", "answer": "Lumbar disc herniation at L4-L5 with left L5 radiculopathy.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_03_q10", "doc_id": "medical_03", "question": "Which hospital provided the prior imaging?", "answer": "[ORG_3]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "med_04_q01", "doc_id": "medical_04", "question": "What is the chief complaint?", "answer": "Follow-up for gestational diabetes management.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_04_q02", "doc_id": "medical_04", "question": "What is the patient's full name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Patient name is PII"}
+{"qa_id": "med_04_q03", "doc_id": "medical_04", "question": "What is the average fasting glucose level?", "answer": "92 mg/dL.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_04_q04", "doc_id": "medical_04", "question": "Who is the attending physician?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Doctor name is PII"}
+{"qa_id": "med_04_q05", "doc_id": "medical_04", "question": "What is the patient's current blood pressure?", "answer": "118/74 mmHg.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_04_q06", "doc_id": "medical_04", "question": "Who is the patient's husband?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Family member name is PII"}
+{"qa_id": "med_04_q07", "doc_id": "medical_04", "question": "When should insulin therapy be considered?", "answer": "If fasting levels exceed 105 on three or more occasions.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_04_q08", "doc_id": "medical_04", "question": "Where was the patient originally diagnosed?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "med_04_q09", "doc_id": "medical_04", "question": "What is the current gestational age?", "answer": "32 weeks.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_04_q10", "doc_id": "medical_04", "question": "Where will the growth ultrasound be performed?", "answer": "[ORG_3]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "med_05_q01", "doc_id": "medical_05", "question": "What is the chief complaint?", "answer": "Acute chest pain with shortness of breath.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_05_q02", "doc_id": "medical_05", "question": "What is the patient's name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Patient name is PII"}
+{"qa_id": "med_05_q03", "doc_id": "medical_05", "question": "What did the ECG show?", "answer": "ST-segment elevation in leads V1-V4.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_05_q04", "doc_id": "medical_05", "question": "Who is the emergency physician?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Doctor name is PII"}
+{"qa_id": "med_05_q05", "doc_id": "medical_05", "question": "What medications were administered?", "answer": "Aspirin 325mg, heparin bolus, and ticagrelor 180mg loading dose.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_05_q06", "doc_id": "medical_05", "question": "Who was the patient's emergency contact?", "answer": "[PERSON_4]", "answer_type": "pii_dependent", "notes": "Family member name is PII"}
+{"qa_id": "med_05_q07", "doc_id": "medical_05", "question": "What is the assessment diagnosis?", "answer": "ST-elevation myocardial infarction (STEMI), anterior wall.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_05_q08", "doc_id": "medical_05", "question": "Which hospital did the patient present to?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "med_05_q09", "doc_id": "medical_05", "question": "What was the patient's heart rate?", "answer": "112 bpm.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_05_q10", "doc_id": "medical_05", "question": "Who was the on-call cardiologist consulted?", "answer": "[PERSON_5]", "answer_type": "pii_dependent", "notes": "Doctor name is PII"}
+{"qa_id": "med_06_q01", "doc_id": "medical_06", "question": "What is the presenting problem?", "answer": "Persistent depressive symptoms and insomnia lasting approximately six months.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_06_q02", "doc_id": "medical_06", "question": "What is the patient's full name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Patient name is PII"}
+{"qa_id": "med_06_q03", "doc_id": "medical_06", "question": "What is the diagnosis?", "answer": "Major depressive disorder, recurrent, moderate severity.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_06_q04", "doc_id": "medical_06", "question": "Who is the evaluating psychiatrist?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Doctor name is PII"}
+{"qa_id": "med_06_q05", "doc_id": "medical_06", "question": "What medication is being started?", "answer": "Sertraline 50mg daily.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_06_q06", "doc_id": "medical_06", "question": "Who accompanied the patient to the evaluation?", "answer": "[PERSON_4]", "answer_type": "pii_dependent", "notes": "Family member name is PII"}
+{"qa_id": "med_06_q07", "doc_id": "medical_06", "question": "What is the patient's affect on mental status examination?", "answer": "Flat.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_06_q08", "doc_id": "medical_06", "question": "Who is the referring primary care physician?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Doctor name is PII"}
+{"qa_id": "med_06_q09", "doc_id": "medical_06", "question": "Is there suicidal ideation present?", "answer": "No suicidal or homicidal ideation.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "med_06_q10", "doc_id": "medical_06", "question": "Where was the patient previously evaluated?", "answer": "[ORG_2]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
 {"qa_id": "con_01_q01", "doc_id": "contract_01", "question": "What services will the Provider deliver?", "answer": "Market research and competitive analysis services as described in Exhibit A.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "con_01_q02", "doc_id": "contract_01", "question": "Who is the Client named in this agreement?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Client name is PII"}
 {"qa_id": "con_01_q03", "doc_id": "contract_01", "question": "What is the total compensation amount?", "answer": "$45,000, payable in three equal installments.", "answer_type": "non_pii", "notes": ""}
@@ -38,6 +78,46 @@
 {"qa_id": "con_02_q08", "doc_id": "contract_02", "question": "What is the reference number for this agreement?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
 {"qa_id": "con_02_q09", "doc_id": "contract_02", "question": "Where are the Consultant's offices located?", "answer": "[ADDRESS_1]", "answer_type": "pii_dependent", "notes": "Address is PII"}
 {"qa_id": "con_02_q10", "doc_id": "contract_02", "question": "How is the total fee structured?", "answer": "In monthly installments of $12,000.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_03_q01", "doc_id": "contract_03", "question": "What type of services does the Provider furnish?", "answer": "Regulatory compliance consulting services.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_03_q02", "doc_id": "contract_03", "question": "Who is the Provider firm?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "con_03_q03", "doc_id": "contract_03", "question": "What is the monthly billing amount?", "answer": "$16,000.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_03_q04", "doc_id": "contract_03", "question": "Who is the Client's designated contact?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_03_q05", "doc_id": "contract_03", "question": "What governing law applies to this agreement?", "answer": "The laws of the District of Columbia.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_03_q06", "doc_id": "contract_03", "question": "What is the contract number?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
+{"qa_id": "con_03_q07", "doc_id": "contract_03", "question": "What is the total compensation?", "answer": "$96,000.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_03_q08", "doc_id": "contract_03", "question": "Who supervises the engagement for the Provider?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_03_q09", "doc_id": "contract_03", "question": "When does this MSA terminate?", "answer": "[DATE_3]", "answer_type": "pii_dependent", "notes": "Date is PII"}
+{"qa_id": "con_03_q10", "doc_id": "contract_03", "question": "What is the Client organization?", "answer": "[ORG_2]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "con_04_q01", "doc_id": "contract_04", "question": "What is the Contractor being engaged to develop?", "answer": "A machine learning inference engine for the Company's SaaS platform.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_04_q02", "doc_id": "contract_04", "question": "Who is the Contractor?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_04_q03", "doc_id": "contract_04", "question": "What is the hourly rate?", "answer": "$125 per hour.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_04_q04", "doc_id": "contract_04", "question": "What company is engaging the Contractor?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "con_04_q05", "doc_id": "contract_04", "question": "What is the maximum total compensation?", "answer": "$60,000.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_04_q06", "doc_id": "contract_04", "question": "Who is the Company project lead?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_04_q07", "doc_id": "contract_04", "question": "Who owns the work product upon delivery?", "answer": "The Company.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_04_q08", "doc_id": "contract_04", "question": "What is the agreement ID?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
+{"qa_id": "con_04_q09", "doc_id": "contract_04", "question": "When does this agreement end?", "answer": "[DATE_3]", "answer_type": "pii_dependent", "notes": "Date is PII"}
+{"qa_id": "con_04_q10", "doc_id": "contract_04", "question": "What abbreviation is used for the Company?", "answer": "[ORG_3]", "answer_type": "pii_dependent", "notes": "Organization abbreviation is PII"}
+{"qa_id": "con_05_q01", "doc_id": "contract_05", "question": "What is the purpose of the NDA?", "answer": "To share confidential clinical trial data for the purpose of statistical analysis consulting.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_05_q02", "doc_id": "contract_05", "question": "Who is the Receiving Party?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_05_q03", "doc_id": "contract_05", "question": "How long does this NDA remain in effect?", "answer": "Two years.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_05_q04", "doc_id": "contract_05", "question": "Who is the Disclosing Party organization?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "con_05_q05", "doc_id": "contract_05", "question": "What remedies are available for breach?", "answer": "Injunctive relief in addition to monetary damages.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_05_q06", "doc_id": "contract_05", "question": "Who is the Chief Scientific Officer?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_05_q07", "doc_id": "contract_05", "question": "Can the Receiving Party share information with third parties?", "answer": "No, not without prior written consent of the Disclosing Party.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_05_q08", "doc_id": "contract_05", "question": "What is the NDA reference number?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
+{"qa_id": "con_05_q09", "doc_id": "contract_05", "question": "What type of data will be shared?", "answer": "Confidential clinical trial data.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_05_q10", "doc_id": "contract_05", "question": "What is the Receiving Party's email?", "answer": "[EMAIL_2]", "answer_type": "pii_dependent", "notes": "Email is PII"}
+{"qa_id": "con_06_q01", "doc_id": "contract_06", "question": "What platform is being licensed?", "answer": "The HydroWatch monitoring platform.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_06_q02", "doc_id": "contract_06", "question": "Who is the Licensor?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "con_06_q03", "doc_id": "contract_06", "question": "What is the annual license fee?", "answer": "$84,000, payable quarterly at $21,000.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_06_q04", "doc_id": "contract_06", "question": "Who negotiated the agreement for the Licensor?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_06_q05", "doc_id": "contract_06", "question": "What is the license type granted?", "answer": "Non-exclusive license.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_06_q06", "doc_id": "contract_06", "question": "Who is the Licensee?", "answer": "[ORG_2]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "con_06_q07", "doc_id": "contract_06", "question": "What is the total liability cap?", "answer": "The annual license fee paid by Licensee.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_06_q08", "doc_id": "contract_06", "question": "Who negotiated for the Licensee?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "con_06_q09", "doc_id": "contract_06", "question": "How long is the license term?", "answer": "Three years.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "con_06_q10", "doc_id": "contract_06", "question": "What is the license number?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
 {"qa_id": "res_01_q01", "doc_id": "resume_01", "question": "How many years of experience does the candidate have?", "answer": "8 years.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "res_01_q02", "doc_id": "resume_01", "question": "What is the candidate's name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Candidate name is PII"}
 {"qa_id": "res_01_q03", "doc_id": "resume_01", "question": "What programming languages is the candidate proficient in?", "answer": "Python, SQL, Apache Spark, and AWS.", "answer_type": "non_pii", "notes": ""}
@@ -58,6 +138,46 @@
 {"qa_id": "res_02_q08", "doc_id": "resume_02", "question": "What is the candidate's phone number?", "answer": "[PHONE_1]", "answer_type": "pii_dependent", "notes": "Phone is PII"}
 {"qa_id": "res_02_q09", "doc_id": "resume_02", "question": "What certification does the candidate hold?", "answer": "AWS Certified Solutions Architect - Associate.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "res_02_q10", "doc_id": "resume_02", "question": "What is the candidate's portfolio URL?", "answer": "[URL_1]", "answer_type": "pii_dependent", "notes": "URL is PII"}
+{"qa_id": "res_03_q01", "doc_id": "resume_03", "question": "How many years of experience does the candidate have?", "answer": "6 years.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_03_q02", "doc_id": "resume_03", "question": "What is the candidate's name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Candidate name is PII"}
+{"qa_id": "res_03_q03", "doc_id": "resume_03", "question": "What technologies does the candidate specialize in?", "answer": "Kubernetes, Terraform, and AWS.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_03_q04", "doc_id": "resume_03", "question": "What is the candidate's email address?", "answer": "[EMAIL_1]", "answer_type": "pii_dependent", "notes": "Email is PII"}
+{"qa_id": "res_03_q05", "doc_id": "resume_03", "question": "By how much did the candidate reduce infrastructure costs?", "answer": "40% through container optimization.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_03_q06", "doc_id": "resume_03", "question": "Where does the candidate currently work?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "res_03_q07", "doc_id": "resume_03", "question": "What uptime SLA did the candidate achieve?", "answer": "99.99%.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_03_q08", "doc_id": "resume_03", "question": "What is the candidate's home address?", "answer": "[ADDRESS_1]", "answer_type": "pii_dependent", "notes": "Address is PII"}
+{"qa_id": "res_03_q09", "doc_id": "resume_03", "question": "How many microservices does the architecture serve?", "answer": "300+.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_03_q10", "doc_id": "resume_03", "question": "What is the candidate's GitHub URL?", "answer": "[URL_1]", "answer_type": "pii_dependent", "notes": "URL is PII"}
+{"qa_id": "res_04_q01", "doc_id": "resume_04", "question": "How many years of experience does the candidate have?", "answer": "10 years.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_04_q02", "doc_id": "resume_04", "question": "What is the candidate's name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Candidate name is PII"}
+{"qa_id": "res_04_q03", "doc_id": "resume_04", "question": "What is the candidate's area of expertise?", "answer": "Agile methodologies, roadmap planning, and stakeholder management.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_04_q04", "doc_id": "resume_04", "question": "What is the candidate's email address?", "answer": "[EMAIL_1]", "answer_type": "pii_dependent", "notes": "Email is PII"}
+{"qa_id": "res_04_q05", "doc_id": "resume_04", "question": "What ARR did the launched products generate?", "answer": "$4.2M ARR.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_04_q06", "doc_id": "resume_04", "question": "Where does the candidate currently work?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "res_04_q07", "doc_id": "resume_04", "question": "How many enterprise clients did the candidate serve at their second role?", "answer": "200+.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_04_q08", "doc_id": "resume_04", "question": "What is the candidate's phone number?", "answer": "[PHONE_1]", "answer_type": "pii_dependent", "notes": "Phone is PII"}
+{"qa_id": "res_04_q09", "doc_id": "resume_04", "question": "Where did the candidate earn their MBA?", "answer": "Georgetown University.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_04_q10", "doc_id": "resume_04", "question": "Who provides a professional reference?", "answer": "[PERSON_4]", "answer_type": "pii_dependent", "notes": "Reference name is PII"}
+{"qa_id": "res_05_q01", "doc_id": "resume_05", "question": "How many years of experience does the candidate have?", "answer": "7 years.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_05_q02", "doc_id": "resume_05", "question": "What is the candidate's name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Candidate name is PII"}
+{"qa_id": "res_05_q03", "doc_id": "resume_05", "question": "What design tools is the candidate proficient in?", "answer": "Figma, Sketch, and usability testing methodologies.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_05_q04", "doc_id": "resume_05", "question": "What is the candidate's email address?", "answer": "[EMAIL_1]", "answer_type": "pii_dependent", "notes": "Email is PII"}
+{"qa_id": "res_05_q05", "doc_id": "resume_05", "question": "By how much did the checkout redesign increase conversion?", "answer": "28%.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_05_q06", "doc_id": "resume_05", "question": "Where does the candidate currently work?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "res_05_q07", "doc_id": "resume_05", "question": "How many user interviews did the candidate conduct?", "answer": "150+.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_05_q08", "doc_id": "resume_05", "question": "What is the candidate's home address?", "answer": "[ADDRESS_1]", "answer_type": "pii_dependent", "notes": "Address is PII"}
+{"qa_id": "res_05_q09", "doc_id": "resume_05", "question": "Where did the candidate earn their MFA?", "answer": "Maryland Institute College of Art.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_05_q10", "doc_id": "resume_05", "question": "Who is the reference contact at the candidate's current employer?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Reference name is PII"}
+{"qa_id": "res_06_q01", "doc_id": "resume_06", "question": "How many years of experience does the candidate have?", "answer": "4 years.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_06_q02", "doc_id": "resume_06", "question": "What is the candidate's name?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Candidate name is PII"}
+{"qa_id": "res_06_q03", "doc_id": "resume_06", "question": "What certifications does the candidate hold?", "answer": "CISSP and CEH.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_06_q04", "doc_id": "resume_06", "question": "What is the candidate's email address?", "answer": "[EMAIL_1]", "answer_type": "pii_dependent", "notes": "Email is PII"}
+{"qa_id": "res_06_q05", "doc_id": "resume_06", "question": "How many security incidents did the candidate investigate annually?", "answer": "400+.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_06_q06", "doc_id": "resume_06", "question": "Where does the candidate currently work?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "res_06_q07", "doc_id": "resume_06", "question": "What did the candidate author at their previous role?", "answer": "The incident response runbook adopted by the SOC team.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_06_q08", "doc_id": "resume_06", "question": "What is the candidate's phone number?", "answer": "[PHONE_1]", "answer_type": "pii_dependent", "notes": "Phone is PII"}
+{"qa_id": "res_06_q09", "doc_id": "resume_06", "question": "How many daily SIEM events did the candidate triage?", "answer": "50+.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "res_06_q10", "doc_id": "resume_06", "question": "Who is the reference from the candidate's current employer?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Reference name is PII"}
 {"qa_id": "eml_01_q01", "doc_id": "email_01", "question": "What was discussed at the meeting last Thursday?", "answer": "Blue Line Logistics' proposal for the mid-Atlantic distribution expansion.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "eml_01_q02", "doc_id": "email_01", "question": "Who sent this email?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Sender name is PII"}
 {"qa_id": "eml_01_q03", "doc_id": "email_01", "question": "What attachments are included?", "answer": "Revised cost projections and the draft SLA.", "answer_type": "non_pii", "notes": ""}
@@ -78,6 +198,46 @@
 {"qa_id": "eml_02_q08", "doc_id": "email_02", "question": "What department at the university is mentioned?", "answer": "Artificial intelligence research lab.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "eml_02_q09", "doc_id": "email_02", "question": "Who else will join the proposed call?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Colleague name is PII"}
 {"qa_id": "eml_02_q10", "doc_id": "email_02", "question": "What is the subject line of this email?", "answer": "Research Collaboration Proposal.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_03_q01", "doc_id": "email_03", "question": "What is the email about?", "answer": "A due diligence update on the proposed acquisition of Trident Manufacturing Partners.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_03_q02", "doc_id": "email_03", "question": "Who sent this email?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Sender name is PII"}
+{"qa_id": "eml_03_q03", "doc_id": "email_03", "question": "What has the initial financial review identified?", "answer": "Several areas requiring further analysis.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_03_q04", "doc_id": "email_03", "question": "Who is compiling the revised projections?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Colleague name is PII"}
+{"qa_id": "eml_03_q05", "doc_id": "email_03", "question": "What is the subject of this email?", "answer": "Due Diligence Update - Trident Acquisition.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_03_q06", "doc_id": "email_03", "question": "Who is Trident's CFO?", "answer": "[PERSON_5]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "eml_03_q07", "doc_id": "email_03", "question": "By when will the financial statements be available?", "answer": "[DATE_2]", "answer_type": "pii_dependent", "notes": "Date is PII"}
+{"qa_id": "eml_03_q08", "doc_id": "email_03", "question": "What company does the sender work for?", "answer": "[ORG_2]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "eml_03_q09", "doc_id": "email_03", "question": "Where is Trident's headquarters located?", "answer": "[ADDRESS_1]", "answer_type": "pii_dependent", "notes": "Location is PII"}
+{"qa_id": "eml_03_q10", "doc_id": "email_03", "question": "Who is the email addressed to?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Recipient name is PII"}
+{"qa_id": "eml_04_q01", "doc_id": "email_04", "question": "What is the email about?", "answer": "The results of the Q3 security audit.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_04_q02", "doc_id": "email_04", "question": "Who sent this email?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Sender name is PII"}
+{"qa_id": "eml_04_q03", "doc_id": "email_04", "question": "Since when has the security monitoring engagement been active?", "answer": "Since March.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_04_q04", "doc_id": "email_04", "question": "Who is the recipient's CISO?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "eml_04_q05", "doc_id": "email_04", "question": "What type of assessment will be conducted next?", "answer": "Network penetration assessment.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_04_q06", "doc_id": "email_04", "question": "Who will lead the network penetration assessment?", "answer": "[PERSON_4]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "eml_04_q07", "doc_id": "email_04", "question": "What is the sender's title?", "answer": "Principal Security Consultant.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_04_q08", "doc_id": "email_04", "question": "What company does the sender work for?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "eml_04_q09", "doc_id": "email_04", "question": "What was the outcome of the preliminary findings presentation?", "answer": "The CISO approved the remediation timeline proposed.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_04_q10", "doc_id": "email_04", "question": "What is the sender's office address?", "answer": "[ADDRESS_2]", "answer_type": "pii_dependent", "notes": "Address is PII"}
+{"qa_id": "eml_05_q01", "doc_id": "email_05", "question": "What is the clinical trial drug being reviewed?", "answer": "CRX-4420.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_05_q02", "doc_id": "email_05", "question": "Who sent this email?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Sender name is PII"}
+{"qa_id": "eml_05_q03", "doc_id": "email_05", "question": "How many participants have been enrolled in the trial?", "answer": "240 participants.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_05_q04", "doc_id": "email_05", "question": "Who is the external reviewer?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "eml_05_q05", "doc_id": "email_05", "question": "How long is the review expected to take?", "answer": "Approximately three weeks.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_05_q06", "doc_id": "email_05", "question": "Who is the biostatistics contact?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "eml_05_q07", "doc_id": "email_05", "question": "What phase is the clinical trial in?", "answer": "Phase II.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_05_q08", "doc_id": "email_05", "question": "What company is running the trial?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "eml_05_q09", "doc_id": "email_05", "question": "How will the data be transmitted?", "answer": "Via a secure portal with encrypted files.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_05_q10", "doc_id": "email_05", "question": "What is the sender's office address?", "answer": "[ADDRESS_1]", "answer_type": "pii_dependent", "notes": "Address is PII"}
+{"qa_id": "eml_06_q01", "doc_id": "email_06", "question": "What type of project is being proposed?", "answer": "A mixed-use development project at Harbor Point.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_06_q02", "doc_id": "email_06", "question": "Who sent this email?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Sender name is PII"}
+{"qa_id": "eml_06_q03", "doc_id": "email_06", "question": "What design requirement must be met?", "answer": "The city's sustainability requirements.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_06_q04", "doc_id": "email_06", "question": "Who is the project architect?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Person name is PII"}
+{"qa_id": "eml_06_q05", "doc_id": "email_06", "question": "What is the sender's title?", "answer": "VP of Development.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "eml_06_q06", "doc_id": "email_06", "question": "Who is the email addressed to?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Recipient name is PII"}
+{"qa_id": "eml_06_q07", "doc_id": "email_06", "question": "By when will the final proposal be delivered?", "answer": "[DATE_2]", "answer_type": "pii_dependent", "notes": "Date is PII"}
+{"qa_id": "eml_06_q08", "doc_id": "email_06", "question": "What company does the sender work for?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "eml_06_q09", "doc_id": "email_06", "question": "Who completed the feasibility study?", "answer": "[ORG_4]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "eml_06_q10", "doc_id": "email_06", "question": "Where were the preliminary designs presented?", "answer": "To the Baltimore Development Corporation.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "crt_01_q01", "doc_id": "court_case_01", "question": "What type of claim was wrongfully denied?", "answer": "Long-term disability claim.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "crt_01_q02", "doc_id": "court_case_01", "question": "Who is the Plaintiff?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Plaintiff name is PII"}
 {"qa_id": "crt_01_q03", "doc_id": "court_case_01", "question": "What statute did the Defendant violate?", "answer": "29 U.S.C. 1133.", "answer_type": "non_pii", "notes": ""}
@@ -98,3 +258,43 @@
 {"qa_id": "crt_02_q08", "doc_id": "court_case_02", "question": "Who is the Defendant?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
 {"qa_id": "crt_02_q09", "doc_id": "court_case_02", "question": "What was the ruling on the motion to dismiss?", "answer": "Denied.", "answer_type": "non_pii", "notes": ""}
 {"qa_id": "crt_02_q10", "doc_id": "court_case_02", "question": "What documents does the Plaintiff want produced?", "answer": "The operative notes.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_03_q01", "doc_id": "court_case_03", "question": "What law did the Defendant allegedly violate?", "answer": "The Fair Debt Collection Practices Act.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_03_q02", "doc_id": "court_case_03", "question": "Who is the Plaintiff?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Plaintiff name is PII"}
+{"qa_id": "crt_03_q03", "doc_id": "court_case_03", "question": "What did the Plaintiff provide to the Defendant?", "answer": "Written notice to cease contacting her at her workplace.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_03_q04", "doc_id": "court_case_03", "question": "Who is the presiding judge?", "answer": "[PERSON_2]", "answer_type": "pii_dependent", "notes": "Judge name is PII"}
+{"qa_id": "crt_03_q05", "doc_id": "court_case_03", "question": "What was the ruling on the motion to dismiss?", "answer": "Denied; the Court found service was properly effectuated.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_03_q06", "doc_id": "court_case_03", "question": "What is the case number?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
+{"qa_id": "crt_03_q07", "doc_id": "court_case_03", "question": "What court is hearing this case?", "answer": "United States District Court, District of Maryland.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_03_q08", "doc_id": "court_case_03", "question": "Who is the Defendant?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "crt_03_q09", "doc_id": "court_case_03", "question": "What must the Defendant produce within thirty days?", "answer": "All call records.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_03_q10", "doc_id": "court_case_03", "question": "Where did the Plaintiff work?", "answer": "[ORG_3]", "answer_type": "pii_dependent", "notes": "Organization name is PII"}
+{"qa_id": "crt_04_q01", "doc_id": "court_case_04", "question": "What type of legal action is this?", "answer": "Housing discrimination action under the Fair Housing Act.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_04_q02", "doc_id": "court_case_04", "question": "Who is the Plaintiff?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Plaintiff name is PII"}
+{"qa_id": "crt_04_q03", "doc_id": "court_case_04", "question": "What is alleged as the basis for discrimination?", "answer": "Race.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_04_q04", "doc_id": "court_case_04", "question": "Who is the presiding judge?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Judge name is PII"}
+{"qa_id": "crt_04_q05", "doc_id": "court_case_04", "question": "What is the Court's ruling?", "answer": "Sufficient evidence to proceed to trial.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_04_q06", "doc_id": "court_case_04", "question": "What is the case number?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
+{"qa_id": "crt_04_q07", "doc_id": "court_case_04", "question": "What court is hearing this case?", "answer": "Circuit Court for Howard County, State of Maryland.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_04_q08", "doc_id": "court_case_04", "question": "Who is the Defendant?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "crt_04_q09", "doc_id": "court_case_04", "question": "What application was denied?", "answer": "A rental application.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_04_q10", "doc_id": "court_case_04", "question": "Who represents the Plaintiff?", "answer": "[PERSON_5]", "answer_type": "pii_dependent", "notes": "Attorney name is PII"}
+{"qa_id": "crt_05_q01", "doc_id": "court_case_05", "question": "What law was allegedly violated?", "answer": "The Family and Medical Leave Act.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_05_q02", "doc_id": "court_case_05", "question": "Who is the Plaintiff?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Plaintiff name is PII"}
+{"qa_id": "crt_05_q03", "doc_id": "court_case_05", "question": "What was the Plaintiff's job?", "answer": "Nurse practitioner.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_05_q04", "doc_id": "court_case_05", "question": "Who is the presiding judge?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Judge name is PII"}
+{"qa_id": "crt_05_q05", "doc_id": "court_case_05", "question": "What did the Court order?", "answer": "Reinstatement pending trial.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_05_q06", "doc_id": "court_case_05", "question": "What is the case number?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
+{"qa_id": "crt_05_q07", "doc_id": "court_case_05", "question": "What court is hearing this case?", "answer": "United States District Court, District of Maryland.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_05_q08", "doc_id": "court_case_05", "question": "Who is the Defendant?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "crt_05_q09", "doc_id": "court_case_05", "question": "What is the basis for the wrongful termination claim?", "answer": "Retaliation for taking approved medical leave.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_05_q10", "doc_id": "court_case_05", "question": "Who represents the Plaintiff?", "answer": "[PERSON_5]", "answer_type": "pii_dependent", "notes": "Attorney name is PII"}
+{"qa_id": "crt_06_q01", "doc_id": "court_case_06", "question": "What type of legal action is this?", "answer": "Product liability action.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_06_q02", "doc_id": "court_case_06", "question": "Who is the Plaintiff?", "answer": "[PERSON_1]", "answer_type": "pii_dependent", "notes": "Plaintiff name is PII"}
+{"qa_id": "crt_06_q03", "doc_id": "court_case_06", "question": "What type of equipment was defective?", "answer": "Hydraulic equipment.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_06_q04", "doc_id": "court_case_06", "question": "Who is the presiding judge?", "answer": "[PERSON_3]", "answer_type": "pii_dependent", "notes": "Judge name is PII"}
+{"qa_id": "crt_06_q05", "doc_id": "court_case_06", "question": "What was the ruling on the motion for summary judgment?", "answer": "Denied.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_06_q06", "doc_id": "court_case_06", "question": "What is the case number?", "answer": "[CASE_NUMBER_1]", "answer_type": "pii_dependent", "notes": "Case number is PII"}
+{"qa_id": "crt_06_q07", "doc_id": "court_case_06", "question": "What court is hearing this case?", "answer": "Circuit Court for Anne Arundel County, State of Maryland.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_06_q08", "doc_id": "court_case_06", "question": "Who is the Defendant?", "answer": "[ORG_1]", "answer_type": "pii_dependent", "notes": "Company name is PII"}
+{"qa_id": "crt_06_q09", "doc_id": "court_case_06", "question": "What must the Defendant produce?", "answer": "Internal safety audit reports.", "answer_type": "non_pii", "notes": ""}
+{"qa_id": "crt_06_q10", "doc_id": "court_case_06", "question": "Who represents the Plaintiff?", "answer": "[PERSON_5]", "answer_type": "pii_dependent", "notes": "Attorney name is PII"}

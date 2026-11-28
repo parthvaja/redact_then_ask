@@ -65,3 +65,200 @@ code, pre, .doc-text {
     background-color: #0D8A79;
     border-color: #0D8A79;
 }
+
+/* =========================================================================
+   Pipeline Timeline — live progress stepper
+   ========================================================================= */
+
+.pipeline-timeline {
+    position: relative;
+    padding: 0.5rem 0 0.25rem 0;
+}
+
+/* Vertical connector line */
+.pipeline-timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: #D0D5DD;
+    border-radius: 1px;
+}
+
+/* Individual stage row */
+.stage-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 8px 12px 8px 0;
+    margin-left: 0;
+    position: relative;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Stage icon — the circle / spinner / check */
+.stage-icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    z-index: 1;
+    transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease;
+}
+
+/* Stage content */
+.stage-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.stage-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.84em;
+    font-weight: 600;
+    line-height: 30px;
+    color: #0E1726;
+    transition: color 0.3s ease;
+}
+
+.stage-detail {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74em;
+    color: #5B6472;
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.stage-detail .detail-value {
+    color: #0F9D8A;
+    font-weight: 600;
+}
+
+.stage-detail .detail-error {
+    color: #DC3232;
+    font-weight: 600;
+}
+
+/* Timing badge */
+.stage-timing {
+    display: inline-block;
+    background: #0F9D8A;
+    color: #FFFFFF;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68em;
+    font-weight: 600;
+    border-radius: 4px;
+    padding: 1px 7px;
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+}
+
+/* --- State: Pending --- */
+.stage-pending .stage-icon {
+    background: #EEF1F5;
+    border: 2px solid #D0D5DD;
+    color: #D0D5DD;
+}
+
+.stage-pending .stage-label {
+    color: #A0A7B2;
+}
+
+/* --- State: Running --- */
+.stage-running .stage-icon {
+    background: #0F9D8A;
+    border: 2px solid #0F9D8A;
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(15, 157, 138, 0.18);
+    animation: stage-pulse 1.5s ease-in-out infinite;
+    transform: scale(1.05);
+}
+
+.stage-running .stage-label {
+    color: #0F9D8A;
+}
+
+@keyframes stage-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(15, 157, 138, 0.18);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(15, 157, 138, 0.08);
+    }
+}
+
+/* Spinner icon for running state */
+.stage-running .stage-icon::after {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: stage-spin 0.7s linear infinite;
+}
+
+@keyframes stage-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- State: Complete --- */
+.stage-complete .stage-icon {
+    background: #0F9D8A;
+    border: 2px solid #0F9D8A;
+    color: #FFFFFF;
+}
+
+/* --- State: Error --- */
+.stage-error .stage-icon {
+    background: #DC3232;
+    border: 2px solid #DC3232;
+    color: #FFFFFF;
+}
+
+.stage-error .stage-label {
+    color: #DC3232;
+}
+
+/* Total time footer */
+.pipeline-total {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: #0E1726;
+    padding: 10px 0 2px 44px;
+    border-top: 1px solid #EEF1F5;
+    margin-top: 4px;
+}
+
+.pipeline-total .total-value {
+    color: #0F9D8A;
+}
+
+/* Timeline wrapper card */
+.timeline-card {
+    background: #FFFFFF;
+    border: 1px solid #EEF1F5;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin: 0.5rem 0 1rem 0;
+    box-shadow: 0 1px 3px rgba(14, 23, 38, 0.04);
+}
+
+.timeline-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: #5B6472;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    padding-left: 2px;
+}

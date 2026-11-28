@@ -65,9 +65,57 @@ Record any change to the design in `PROJECT_DOC.md` here with date and reason.
 
 ## Open issues
 
-_None yet._
+- Classifier accuracy/F1 not yet reported — requires corpus download and training (`rta classify train`)
+- ai4privacy and TAB detection results not yet filled — requires dataset download (`make data`)
+- Team member names still placeholder in README
 
 ## Session log
+
+### 2026-11-28, Improvements — NER, gold data, BM25, LLM eval, pipeline UI
+
+- Did:
+  - **NER confidence improvement** (Point 1)
+    - `src/rta/detect/ner/spacy_backend.py`: replaced hardcoded `score=0.85` with `_estimate_confidence()` that derives confidence from entity type, token count, capitalisation, and syntactic context (determiners, titles)
+    - Base scores vary by label: PERSON=0.88, ORG=0.82, LOCATION=0.80, ADDRESS=0.78, DATE=0.75
+    - Multi-token and capitalised entities get boosted; context-aware scoring via preceding token POS
+  - **Gold data expansion** (Points 2, 4, 8)
+    - `scripts/create_gold_data.py`: expanded from 10 to 30 documents (6 per type) with 300+ PII spans and 300 QA pairs
+    - Added rich name variations: "Dr. Samuel R. Okonkwo" / "Dr. Okonkwo" / "Samuel Okonkwo" etc.
+    - More PERSON/ORG/ADDRESS entities that require NER (not regex-detectable)
+    - Name variations test fuzzy matching in E4
+  - **Pipeline progress timeline UI** (Point 10)
+    - `app/Home.py`: replaced single spinner with live-updating pipeline timeline
+    - Each stage shows pending → running (pulse) → complete (checkmark + timing) → error
+    - Stage result previews (language, doc type, span counts) shown as each stage completes
+    - New CSS in `app/style.css`: `.pipeline-timeline`, `.stage-item`, pulse animation
+  - **BM25 hybrid retrieval** (Point 7)
+    - `src/rta/rag/index.py`: added `_get_bm25()`, `_query_bm25()`, and reciprocal rank fusion (RRF, k=60) in `query()`
+    - Fuses embedding similarity and BM25 keyword scores for better retrieval on placeholder-heavy text
+    - `configs/default.yaml`: `bm25_hybrid: true` (was `false`)
+  - **LLM-graded QA evaluation** (Point 3)
+    - `experiments/e1_privacy_utility.py`: added `_check_ollama()`, `_llm_answer()`, `_llm_judge()` for LLM-as-judge scoring (0-2 rubric)
+    - Graceful fallback to token F1 when Ollama unavailable
+    - CSV/MD output includes LLM judge columns when available
+  - **Live adversarial testing in E2** (Point 3)
+    - `experiments/e2_leak.py`: added `_check_ollama_available()`, `_query_ollama()` for live adversarial prompt testing
+    - Sends 10 adversarial prompts to Ollama and checks answers for PII leaks
+  - **Detection comparison table script** (Points 5, 6)
+    - `scripts/run_detection_eval.py`: evaluates regex-only, NER-only, full (no routing), full, and Presidio
+    - Writes per-label metrics + summary table to `reports/tables/`
+    - Also checks for trained classifier and reports its accuracy/macro-F1
+  - **Updated documentation** (Point 9)
+    - `reports/RESULTS.md`: restructured with clear run instructions for each table
+    - `README.md`: added gold data generation step, LLM eval note, team name TODO
+    - `docs/PROGRESS.md`: updated all statuses
+  - Updated `tests/test_ner.py` mocks to support new `_estimate_confidence()` attributes
+- Tests: **294 passed** (all existing tests pass with improved NER scoring)
+- Lint: `ruff check` and `ruff format --check` both clean
+- Decisions:
+  - NER confidence uses heuristic signals (type, length, caps, context) rather than model internals — spaCy v3 doesn't expose per-entity confidence
+  - BM25 hybrid uses reciprocal rank fusion (k=60) over embedding + BM25 results
+  - LLM evaluation is optional/graceful — experiments work without Ollama
+  - RESULTS.md cleared to dashes and includes regeneration instructions — avoids stale numbers
+- Next: Run experiments with new gold data to fill tables
 
 ### 2026-11-16, Phases 11–12, 15 — Streamlit demo, Experiments, Final polish
 
